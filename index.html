@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>hostelDEN みんなで会議 ｜ 2027年度に向けて</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EEE4CC;
+    --paper-soft:#F6EFDC;
+    --ink:#22301F;
+    --ink-soft:#4B5A45;
+    --teal:#1F5C58;
+    --teal-deep:#163F3D;
+    --ochre:#C4872C;
+    --line:rgba(34,48,31,0.16);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(34,48,31,0.07) 1px, transparent 0);
+    background-size:22px 22px;
+    color:var(--ink);
+    font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
+    line-height:1.85;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+  h1,h2,h3{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;color:var(--teal-deep);margin:0 0 .5em;}
+  a{color:var(--teal);}
+  a:focus-visible, button:focus-visible{outline:3px solid var(--ochre);outline-offset:2px;}
+
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px 96px;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding:88px 8px 56px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:'';
+    position:absolute;
+    top:-40px; right:-120px;
+    width:420px; height:420px;
+    background:
+      radial-gradient(circle, transparent 60%, var(--teal) 61%, var(--teal) 62%, transparent 63%),
+      radial-gradient(circle, transparent 74%, var(--ochre) 75%, var(--ochre) 76%, transparent 77%);
+    opacity:.14;
+    border-radius:50%;
+  }
+  .eyebrow{
+    display:inline-block;
+    font-family:"JetBrains Mono",monospace;
+    font-weight:600;
+    font-size:.8rem;
+    letter-spacing:.14em;
+    color:var(--teal);
+    background:var(--paper-soft);
+    border:1px solid var(--line);
+    padding:6px 14px;
+    border-radius:999px;
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(1.9rem, 4.4vw, 2.7rem);
+    font-weight:900;
+    line-height:1.4;
+    max-width:15ch;
+  }
+  .hero .lead{
+    max-width:52ch;
+    font-size:1.05rem;
+    color:var(--ink-soft);
+    margin-top:18px;
+  }
+  .meta-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:28px;
+  }
+  .meta-row span{
+    font-size:.85rem;
+    background:var(--paper-soft);
+    border:1px solid var(--line);
+    padding:8px 14px;
+    border-radius:8px;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- Timeline / stamp sections ---------- */
+  .timeline{position:relative;padding-left:0;margin-top:24px;}
+  .timeline::before{
+    content:'';
+    position:absolute;
+    left:39px; top:44px; bottom:44px;
+    border-left:3px dashed rgba(196,135,44,0.55);
+  }
+  .stamp-section{
+    position:relative;
+    display:flex;
+    gap:26px;
+    align-items:flex-start;
+    padding:34px 0;
+  }
+  .stamp{
+    flex:0 0 80px;
+    width:80px; height:80px;
+    border-radius:50%;
+    border:2px dashed var(--ochre);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:"JetBrains Mono",monospace;
+    font-weight:700;
+    font-size:1rem;
+    color:var(--ochre);
+    background:var(--paper);
+    position:relative;
+    z-index:2;
+    transform:rotate(-6deg);
+  }
+  .stamp-section:nth-child(even) .stamp{transform:rotate(6deg);}
+  .stamp-section .content{flex:1 1 auto;min-width:0;}
+
+  .card{
+    background:var(--paper-soft);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:26px 28px;
+  }
+
+  h2{font-size:1.4rem;font-weight:700;}
+  h3{font-size:1.08rem;font-weight:700;color:var(--teal);margin-top:32px;}
+
+  p{margin:0 0 1em;}
+  .plain-list{margin:0 0 1em;padding-left:1.2em;}
+  .plain-list li{margin-bottom:.6em;}
+
+  .callout{
+    background:var(--paper-soft);
+    border-left:4px solid var(--teal);
+    border-radius:0 12px 12px 0;
+    padding:20px 24px;
+    margin:20px 0;
+  }
+  .callout.warn{border-left-color:var(--ochre);}
+  .callout-label{
+    font-family:"JetBrains Mono",monospace;
+    font-size:.72rem;
+    letter-spacing:.1em;
+    color:var(--teal);
+    text-transform:uppercase;
+    margin-bottom:.5em;
+    font-weight:600;
+  }
+  .callout.warn .callout-label{color:var(--ochre);}
+
+  .values-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0;}
+  .value-card{
+    background:var(--teal-deep);
+    color:var(--paper-soft);
+    border-radius:14px;
+    padding:26px 18px;
+    text-align:center;
+    font-family:"Zen Maru Gothic",sans-serif;
+    font-weight:700;
+    font-size:1.15rem;
+  }
+
+  .role-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;}
+  .role-card{background:var(--paper-soft);border:1px solid var(--line);border-radius:14px;padding:22px 24px;}
+  .role-title{font-weight:700;color:var(--teal-deep);margin-bottom:.6em;font-size:1.02rem;}
+  .role-card ul{margin:0 0 .9em;padding-left:1.2em;}
+  .role-card li{margin-bottom:.4em;}
+  .role-hint{font-size:.92rem;color:var(--ink-soft);margin:0;}
+
+  .action-item{margin-top:20px;padding-top:20px;border-top:1px solid var(--line);}
+  .action-item:first-of-type{border-top:none;padding-top:8px;}
+  .action-title{font-weight:700;color:var(--teal-deep);margin-bottom:.4em;}
+  .action-detail{font-size:.85rem;color:var(--ink-soft);font-family:"JetBrains Mono",monospace;}
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;}
+  .tag-row span{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:6px 14px;
+    font-size:.85rem;
+  }
+
+  .space-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;}
+  .space-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:18px;
+    text-align:center;
+    font-weight:500;
+  }
+
+  .purpose-note{
+    background:var(--paper);
+    border:1px dashed var(--teal);
+    border-radius:14px;
+    padding:20px 24px;
+    margin-top:22px;
+  }
+  .purpose-note .callout-label{color:var(--teal);}
+
+  .closing{
+    margin-top:40px;
+    padding:44px 32px;
+    background:var(--teal-deep);
+    color:var(--paper-soft);
+    border-radius:20px;
+    text-align:center;
+  }
+  .closing h2{color:var(--paper-soft);}
+  .closing p{color:rgba(246,239,220,0.86);max-width:44ch;margin:0 auto;}
+
+  footer.site-foot{
+    text-align:center;
+    font-size:.78rem;
+    color:var(--ink-soft);
+    margin-top:36px;
+  }
+
+  @media (max-width:640px){
+    .wrap{padding:0 16px 64px;}
+    .hero{padding:64px 4px 40px;}
+    .timeline::before{left:27px;}
+    .stamp{flex-basis:56px;width:56px;height:56px;font-size:.85rem;}
+    .stamp-section{gap:16px;}
+    .values-grid,.role-grid,.space-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="eyebrow">hostelDEN ｜ みんなで会議</span>
+    <h1>2027年度、もう一段よくしていくために。</h1>
+    <p class="lead">6月末で決算がひと区切りついた。コロナ明けから丸2〜3年、波はできているけど、思うような波にはなっていない実感がある。今日はその話を、みんなの力を借りてしたい。</p>
+    <div class="meta-row">
+      <span>頻度：スタッフ 月1回／DENメンバー 2ヶ月に1回（自由参加）</span>
+      <span>所要：30分ほど</span>
+      <span>個別でのご飯・雑談もOK</span>
+    </div>
+  </header>
+
+  <div class="timeline">
+
+    <section class="stamp-section">
+      <div class="stamp">01</div>
+      <div class="content">
+        <h2>この会議をやる理由</h2>
+        <p>数字を振り返って、コロナ明けから2〜3年は丸々取れてきた。ただ、だんだん波ができてきた一方で、思うような波にはなっていない気がしている。ここをもっと良くしていく余地があるはずなので、みんなの意見を聞きたい。</p>
+
+        <div class="callout warn">
+          <p class="callout-label">もう一つの目的</p>
+          <p>スタッフとDENメンバーの間で共有がうまく取れていないことで、そのロスがザックひとりに集中してしまっているんじゃないか、という懸念がある。悪いことが起きているわけじゃない。ただ、共有が足りないことでザックの負担が増えているとしたら、それはみんなで埋めていきたい。ザックが健康体でいられるように、力を貸してほしい。</p>
+        </div>
+
+        <p>体制はかなりゆるい。オーナーの僕はほぼガヤ、仕切りはSlackに任せていて、経理の岡本さん、あとはスタッフとDENメンバーの協力で回っている。強固なトップダウン組織じゃないから、何かひとつ大きな問題が起きたときに一気に解決する強さはない。裏を返せば、みんなが少しずつ気をつけてくれることで初めて前に進む組織。この形はうちの弱さでもあるし、使いようによっては強みでもあると思っている。</p>
+      </div>
+    </section>
+
+    <section class="stamp-section">
+      <div class="stamp">02</div>
+      <div class="content">
+        <h2>hostelDENが大事にしていること</h2>
+        <div class="values-grid">
+          <div class="value-card">そこにあること</div>
+          <div class="value-card">いつづけること</div>
+        </div>
+
+        <ul class="plain-list">
+          <li>多くの人の力・知恵・経験をもとに協力してほしい。僕自身は旅人じゃないから、この場所がどうあり続けるべきかは、正直まだよく分かっていない。</li>
+          <li>大切なことを共有して、みんなで楽しい場所を作りたい。事情があって関われない人がいるのは仕方ないし、それでいい。ただ、来たときには言いたいことが言える場であり続けたい。</li>
+        </ul>
+
+        <div class="purpose-note">
+          <p class="callout-label">今、世の中は「パーパス」の時代</p>
+          <p>最近はどの会社も、ミッションに加えて「パーパス＝なぜこの会社・場所がこの世に必要なのか」を言葉にすることが増えている。hostelDENにとってのそれは、たぶんこの「そこにあること」「いつづけること」の2つに一番近い。今日の会議は、これを毎年みんなで確かめ直す時間でもある。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="stamp-section">
+      <div class="stamp">03</div>
+      <div class="content">
+        <h2>みんなのかかわり方</h2>
+        <div class="role-grid">
+          <div class="role-card">
+            <p class="role-title">スタッフとして</p>
+            <ul>
+              <li>みんなが楽しめる場所を維持・管理する</li>
+              <li>いい思い出にしてもらう。小さなことで嫌な思いをさせない</li>
+            </ul>
+            <p class="role-hint">時給のためだけのバイトなら、時間の使い方は他にもある。ここでやってほしいのは、みんなが楽しくいられる場所を保つ役目。旅先でスタッフの態度ひとつで気分が沈んだ経験は、きっと誰にでもある。そのマイナス要素をなくしていく意識を持ってほしい。</p>
+          </div>
+          <div class="role-card">
+            <p class="role-title">DENメンバーとして</p>
+            <ul>
+              <li>自分の好きなこと・やりたいことにみんなを巻き込んで一緒に楽しむ</li>
+              <li>気軽に遊びに来られる場所を作り上げる・維持する</li>
+            </ul>
+            <p class="role-hint">休みの日に暇だから遊びに来る、みんなでご飯を食べる。それ自体はとてもいいこと。ただ、それが内輪の輪だけで完結するのは避けたい。どこかでゲストを巻き込む工夫をしてほしい。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stamp-section">
+      <div class="stamp">04</div>
+      <div class="content">
+        <h2>2027年度の動き</h2>
+
+        <div class="callout">
+          <p class="callout-label">課題</p>
+          <p>一時期に比べて交流が減っている気がする。長期滞在や、DENメンバーとゲストの交流も以前より少ないかもしれない。前は、なんだかんだ長く居着く人がいた（オスカーやモーガンのような存在）。バイトで来た人がそのまま居着くのが当たり前だった時代から、今は募集して学生さんを採用する流れに変わってきている。どちらが良い悪いという話ではなく、両方の流れがあった方がいいと思っている。</p>
+        </div>
+
+        <h3>4-1｜交流の活性化</h3>
+
+        <div class="action-item">
+          <p class="action-title">1階の世界地図・チェキの活用</p>
+          <p>今、地図の更新が止まっている。半年〜四半期に一度、溜まった写真をまとめてInstagram・HPに載せていく。その節目で貯金も引き出す、くらいの小さな儀式にしてしまいたい。</p>
+          <p class="action-detail">更新頻度：半年に1回　／　掲載先：Instagram・HP</p>
+        </div>
+
+        <div class="action-item">
+          <p class="action-title">掲示物の活用</p>
+          <p>活動報告（メンバー紹介など）・イベント告知・ゲスト参加の呼びかけ（内輪にならないように）。イベントで場所が埋まって、ゲストが居づらくなってしまうことがある。事前に告知して「参加は自由」と分かるようにしておけば、埋まっていても納得感がある。</p>
+        </div>
+
+        <div class="action-item">
+          <p class="action-title">ハッピーアワーの活用</p>
+          <p>自然に輪ができるのを待つだけでなく、自然な形で輪を作る工夫を増やしたい。旅人は実は人見知りが多い印象がある。誰とでもすぐ話せる人は少なくて、きっかけさえあれば話したい人の方が多い。そのきっかけをこちら側から作っていきたい。</p>
+          <div class="tag-row">
+            <span>ゲーム</span><span>チェキの撮影</span><span>物販</span><span>プレゼント</span>
+          </div>
+          <p class="action-detail">ゲームでの活性化のため、Switch2の購入も検討中</p>
+        </div>
+
+        <h3>4-2｜スペースの有効活用</h3>
+        <div class="space-grid">
+          <div class="space-card">屋上</div>
+          <div class="space-card">一階横出入口スペース</div>
+          <div class="space-card">はなれ</div>
+          <div class="space-card">その他</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="closing">
+    <h2>今日、聞きたいこと</h2>
+    <p>ここに挙げたテーマについて、意見も批判も歓迎する。率直に聞かせてほしい。</p>
+  </footer>
+
+  <footer class="site-foot">hostelDEN（東京都中央区・旅人の巣）｜ みんなで会議 資料</footer>
+
+</div>
+</body>
+</html>
